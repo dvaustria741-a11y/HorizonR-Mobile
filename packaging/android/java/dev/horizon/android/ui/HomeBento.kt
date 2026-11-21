@@ -52,6 +52,7 @@ import dev.horizon.android.ui.theme.HzMotion
 import dev.horizon.android.ui.theme.HzShape
 import dev.horizon.android.ui.theme.HzSpace
 import dev.horizon.android.ui.theme.HzText
+import dev.horizon.android.ui.theme.HzThemeState
 import kotlinx.coroutines.delay
 
 /**
@@ -130,7 +131,14 @@ private fun HeroCard(
             .clip(HzShape.Panel)
             .border(1.dp, HzGlassRim, HzShape.Panel)
     ) {
-        HzVideoBackground(video = R.raw.hz_hero, still = R.drawable.hz_purple_hero, modifier = Modifier.fillMaxSize())
+        val assets = HzThemeState.active.assets
+        HzVideoBackground(
+            video = R.raw.hz_hero,
+            still = R.drawable.hz_purple_hero,
+            videoFile = assets?.hero,
+            stillFile = assets?.heroStill,
+            modifier = Modifier.fillMaxSize()
+        )
         Box(
             modifier = Modifier.fillMaxSize().background(
                 Brush.verticalGradient(0.30f to Color.Transparent, 1f to HzColor.Background.copy(alpha = 0.94f))
@@ -231,7 +239,14 @@ private fun PortraitCard(
             .clip(HzShape.Panel)
             .border(1.dp, HzGlassRim, HzShape.Panel)
     ) {
-        HzVideoBackground(video = R.raw.hz_portrait, still = R.drawable.hz_purple_portrait, modifier = Modifier.fillMaxSize())
+        val assets = HzThemeState.active.assets
+        HzVideoBackground(
+            video = R.raw.hz_portrait,
+            still = R.drawable.hz_purple_portrait,
+            videoFile = assets?.portrait,
+            stillFile = assets?.portraitStill,
+            modifier = Modifier.fillMaxSize()
+        )
         Box(
             modifier = Modifier.fillMaxSize().background(
                 Brush.verticalGradient(0.55f to Color.Transparent, 1f to HzColor.Background.copy(alpha = 0.92f))

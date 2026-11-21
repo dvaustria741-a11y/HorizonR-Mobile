@@ -5,6 +5,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Typography
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -52,45 +54,52 @@ object HzMotion {
  * colour that is not a per-theme palette colour comes from here, so a new theme only has to change this block.
  */
 object HzColor {
-    /** Page background behind everything: deep night violet. */
-    val Background = Color(0xFF0B0724)
+    private val theme: HzThemeColors get() = HzThemeState.active.colors
+
+    /** Page background behind everything: the theme's darkest colour. */
+    val Background: Color get() = theme.background
 
     /** Side rail and bars. */
-    val Rail = Color(0xFF090620)
+    val Rail: Color get() = lerp(theme.background, Color.Black, 0.12f)
 
     /** Cards, dialogs, side panels. */
-    val Panel = Color(0xFF150E36)
+    val Panel: Color get() = lerp(theme.background, theme.accent, 0.09f)
 
     /** Raised or selected surfaces inside a Panel: rows, chips, fields. */
-    val PanelHi = Color(0xFF1F1548)
+    val PanelHi: Color get() = lerp(theme.background, theme.accent, 0.17f)
 
     /** Recessed wells: log boxes, text fields, anything that sits inside a Panel. */
-    val PanelLow = Color(0xFF0C0828)
+    val PanelLow: Color get() = lerp(theme.background, Color.Black, 0.08f)
 
     /** Panels drawn over wallpaper artwork. */
-    val Glass = Color(0xCC120A33)
+    val Glass: Color get() = lerp(theme.background, theme.accent, 0.04f).copy(alpha = 0.80f)
 
-    val Hairline = Color(0x2EB388FF)
+    val Hairline: Color get() = theme.accent.copy(alpha = 0.18f)
 
     /** Hairline for focused or selected outlines and for dividers on bright surfaces. */
-    val HairlineStrong = Color(0x59C9A8FF)
+    val HairlineStrong: Color get() = theme.accent.copy(alpha = 0.35f)
 
     val TextPrimary = Color(0xFFF3EEFF)
     val TextIcon = Color(0xFFCFC3F0)
     val TextMuted = Color(0xFF9A8FC0)
 
-    /** Lavender: the everyday accent (selected tab, links, progress). */
-    val Accent = Color(0xFFB388FF)
-    /** Pink: the second end of the signature gradient. */
-    val AccentSecondary = Color(0xFFFF63C8)
-    val OnAccent = Color(0xFF1A0A3D)
+    /** The everyday accent (selected tab, links, progress). */
+    val Accent: Color get() = theme.accent
+    /** Far end of the signature gradient. */
+    val AccentSecondary: Color get() = theme.accent2
 
-    /** Blue-violet start of the signature gradient. */
-    val Violet = Color(0xFF6A4BFF)
+    /** Text and icons on a solid [Accent] fill. */
+    val OnAccent: Color get() = lerp(theme.background, Color.Black, 0.35f)
+
+    /** Text and icons on the signature gradient: dark for light themes (Green, Yellow), white for the rest. */
+    val OnSignature: Color get() = if (theme.accent.luminance() > 0.5f) OnAccent else Color.White
+
+    /** Start of the signature gradient. */
+    val Violet: Color get() = theme.violet
 
     /** Selected / active fill and outline for tabs, tiles and chips. */
-    val AccentSoft = Color(0x33B388FF)
-    val AccentLine = Color(0x99B388FF)
+    val AccentSoft: Color get() = theme.accent.copy(alpha = 0.20f)
+    val AccentLine: Color get() = theme.accent.copy(alpha = 0.60f)
 
     val Danger = Color(0xFFFF8A9E)
 
@@ -104,7 +113,7 @@ object HzColor {
     val OnWarning = Color(0xFF261600)
 
     /** Unfilled track of switches and sliders. */
-    val Track = Color(0xFF2B2252)
+    val Track: Color get() = lerp(theme.background, theme.accent, 0.22f)
 }
 
 /** The launcher's signature violet-to-pink gradient (play button, selected rail row, progress). */

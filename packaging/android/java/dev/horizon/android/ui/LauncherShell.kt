@@ -72,6 +72,7 @@ import dev.horizon.android.ui.theme.HzMotion
 import dev.horizon.android.ui.theme.HzShape
 import dev.horizon.android.ui.theme.HzSpace
 import dev.horizon.android.ui.theme.HzText
+import dev.horizon.android.ui.theme.HzThemeState
 
 /**
  * Launcher shell: a floating icon dock on the left, a slim top bar (page name, install status, account, logs,
@@ -100,12 +101,7 @@ internal fun hzTabTitle(tab: LauncherNavTab): String = when (tab) {
 internal fun HzBackdrop() {
     val glass = LocalGlass.current
     Box(modifier = Modifier.fillMaxSize().onSizeChanged { glass.rootSize = it }) {
-        Image(
-            painter = painterResource(R.drawable.hz_purple_wall),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        HzFileOrResImage(file = HzThemeState.active.assets?.wall, res = R.drawable.hz_purple_wall, modifier = Modifier.fillMaxSize())
         Box(
             modifier = Modifier.fillMaxSize().background(
                 Brush.verticalGradient(

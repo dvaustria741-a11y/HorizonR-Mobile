@@ -7,6 +7,7 @@ import android.graphics.SurfaceTexture
 import android.media.MediaPlayer
 import android.view.Surface
 import android.view.TextureView
+import android.graphics.BitmapFactory
 import androidx.annotation.DrawableRes
 import androidx.annotation.RawRes
 import androidx.compose.animation.core.animateFloatAsState
@@ -19,9 +20,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -31,6 +35,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import dev.horizon.android.ui.theme.HzMotion
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Looping, muted video background (the wallpaper videos from the RussoViller Purple theme).
@@ -43,12 +50,15 @@ internal fun HzVideoBackground(
     @RawRes video: Int,
     @DrawableRes still: Int,
     modifier: Modifier = Modifier,
-    paused: Boolean = false
+    paused: Boolean = false,
+    videoFile: File? = null,
+    stillFile: File? = null
 ) {
     val context = LocalContext.current
-    var firstFrame by remember(video) { mutableStateOf(false) }
+    val sourceKey = videoFile?.path ?: video
+    var firstFrame by remember(sourceKey) { mutableStateOf(false) }
     val fade by animateFloatAsState(if (firstFrame) 1f else 0f, tween(HzMotion.Medium), label = "VideoFade")
-    val player = remember(video) { HzLoopingVideo(context.applicationContext, video) { firstFrame = true } }
+    val player = remember(sourceKey) { HzLoopingVideo(context.applicationContext, video, videoFile) { firstFrame = true } }
 
     DisposableEffect(player) { onDispose { player.release() } }
     LaunchedEffect(player, paused) { player.setPaused(paused) }
@@ -63,12 +73,7 @@ internal fun HzVideoBackground(
     }
 
     Box(modifier) {
-        Image(
-            painter = painterResource(still),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
+        HzFileOrResImage(file = stillFile, res = still, modifier = Modifier.fillMaxSize())
         AndroidView(
             factory = { ctx -> TextureView(ctx).also { player.bind(it) } },
             modifier = Modifier.fillMaxSize().graphicsLayer { alpha = fade }
@@ -85,6 +90,7 @@ private tailrec fun Context.findLifecycleOwner(): LifecycleOwner? = when (this) 
 private class HzLoopingVideo(
     private val context: Context,
     @RawRes private val rawRes: Int,
+    private val file: File?,
     private val onFirstFrame: () -> Unit
 ) : TextureView.SurfaceTextureListener {
     private var view: TextureView? = null
@@ -130,7 +136,8 @@ private class HzLoopingVideo(
         val s = Surface(st)
         val mp = MediaPlayer()
         try {
-            context.resources.openRawResourceFd(rawRes).use { mp.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            if (file != null) mp.setDataSource(file.absolutePath)
+            else context.resources.openRawResourceFd(rawRes).use { mp.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
             mp.setSurface(s)
             mp.isLooping = true
             mp.setVolume(0f, 0f)
@@ -178,4 +185,22 @@ private class HzLoopingVideo(
     }
 
     override fun onSurfaceTextureUpdated(st: SurfaceTexture) = Unit
+}
+
+/** A theme image: the downloaded file when there is one, otherwise the drawable that ships in the APK. */
+@Composable
+internal fun HzFileOrResImage(
+    file: File?,
+    @DrawableRes res: Int,
+    modifier: Modifier = Modifier,
+    contentScale: ContentScale = ContentScale.Crop
+) {
+    if (file == null) {
+        Image(painter = painterResource(res), contentDescription = null, contentScale = contentScale, modifier = modifier)
+        return
+    }
+    val bitmap by produceState<ImageBitmap?>(null, file.path) {
+        value = withContext(Dispatchers.IO) { runCatching { BitmapFactory.decodeFile(file.path)?.asImageBitmap() }.getOrNull() }
+    }
+    bitmap?.let { Image(bitmap = it, contentDescription = null, contentScale = contentScale, modifier = modifier) }
 }

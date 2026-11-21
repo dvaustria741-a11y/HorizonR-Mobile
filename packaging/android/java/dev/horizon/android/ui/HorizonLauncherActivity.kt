@@ -97,6 +97,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import dev.horizon.android.R
 import dev.horizon.android.ui.theme.HzBrush
 import dev.horizon.android.ui.theme.HzColor
+import dev.horizon.android.ui.theme.HzThemeState
 import dev.horizon.android.ui.theme.HzFont
 import dev.horizon.android.ui.theme.HzMotion
 import dev.horizon.android.ui.theme.HzShape
@@ -155,7 +156,7 @@ private data class ShaderImportProgress(val percent: Int, val stage: String, val
 @Composable
 private fun SyncDynamicLauncherPalette(palette: LauncherThemePalette, useDynamicColor: Boolean) {
     val scheme = MaterialTheme.colorScheme
-    activeUiPalette = remember(palette, useDynamicColor, scheme.primary, scheme.background) {
+    activeUiPalette = remember(palette, useDynamicColor, scheme.primary, scheme.background, HzThemeState.active.id) {
         if (useDynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             HorizonDynamicPalette(
                 rootBg = Color(0xFF0D0F16),
@@ -241,6 +242,7 @@ enum class SettingsSubCategory(val label: String, val icon: ImageVector) {
     CONTROLS("Controls", Icons.Default.Games),
     GAMEPAD("Gamepad", Icons.Default.SportsEsports),
     LAUNCHER("Launcher", Icons.Default.ViewInAr),
+    THEMES("Themes", Icons.Default.Palette),
     EXPERIMENTAL("Experimental Stuff", Icons.Default.Science)
 }
 
@@ -3406,10 +3408,9 @@ private fun CleanVersionsViewport(
                     .clip(HzShape.Panel)
                     .border(1.dp, HzColor.HairlineStrong, HzShape.Panel)
             ) {
-                Image(
-                    painter = painterResource(R.drawable.hz_purple_hero),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
+                HzFileOrResImage(
+                    file = HzThemeState.active.assets?.heroStill,
+                    res = R.drawable.hz_purple_hero,
                     modifier = Modifier.fillMaxSize()
                 )
                 Box(
@@ -7018,6 +7019,10 @@ private fun CleanSettingsViewport(
                             checked = config.disableAudioSafeMode,
                             onCheckedChange = { onConfigChange(config.copy(disableAudioSafeMode = it)) }
                         )
+                    }
+
+                    SettingsSubCategory.THEMES -> {
+                        HzThemesPage()
                     }
 
                     SettingsSubCategory.EXPERIMENTAL -> {

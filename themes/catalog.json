@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "id": "blue",
+      "name": "RussoViller Blue",
+      "tagline": "Marine",
+      "violet": "#043FD8",
+      "accent": "#3FA9FF",
+      "accent2": "#1AFAD7",
+      "background": "#00163A",
+      "pack": "blue.zip",
+      "thumb": "blue-thumb.jpg",
+      "size": 1920278,
+      "sha256": "51c27a3fc2a1b245823dfab6a024c944a43b56dff107ec0200416499252e1e80"
+    },
+    {
+      "id": "green",
+      "name": "RussoViller Green",
+      "tagline": "Vineyard",
+      "violet": "#95FD5E",
+      "accent": "#9BFD3A",
+      "accent2": "#70FBAD",
+      "background": "#102300",
+      "pack": "green.zip",
+      "thumb": "green-thumb.jpg",
+      "size": 4889504,
+      "sha256": "0560903fab5f732d98d598c3c26b1c3bd3eae92741736553bbf2e8e42d0112d0"
+    },
+    {
+      "id": "yellow",
+      "name": "RussoViller Yellow",
+      "tagline": "Desert",
+      "violet": "#EB7027",
+      "accent": "#FCCA83",
+      "accent2": "#FEE5A7",
+      "background": "#44250A",
+      "pack": "yellow.zip",
+      "thumb": "yellow-thumb.jpg",
+      "size": 2754703,
+      "sha256": "76ef1f119b3bcedfd52f3e9befc6fd7ad0ec8064e8108f9b588cbb9555554ad1"
+    },
+    {
+      "id": "red",
+      "name": "RussoViller Red",
+      "tagline": "Volcanic",
+      "violet": "#FA1607",
+      "accent": "#FF7A2E",
+      "accent2": "#FFC23D",
+      "background": "#2F0702",
+      "pack": "red.zip",
+      "thumb": "red-thumb.jpg",
+      "size": 2558548,
+      "sha256": "f83da7fa111dfabcccd2814f9c67ce0110b86910cd56b5160c2b30cf5ac516b0"
+    }
+  ]
+}

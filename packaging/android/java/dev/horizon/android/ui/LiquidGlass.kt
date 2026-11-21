@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import dev.horizon.android.R
 import dev.horizon.android.ui.theme.HzColor
 import dev.horizon.android.ui.theme.HzShape
+import dev.horizon.android.ui.theme.HzThemeState
+import java.io.File
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -62,17 +64,21 @@ internal val LocalGlass = staticCompositionLocalOf { GlassBackdropState() }
 
 @Composable
 internal fun rememberGlassBackdropState(): GlassBackdropState {
-    val resources = LocalContext.current.resources
+    val context = LocalContext.current
+    val resources = context.resources
+    remember { HzThemeStore.restoreActive(context) }
     val state = remember { GlassBackdropState() }
-    LaunchedEffect(Unit) {
-        state.bitmap = withContext(Dispatchers.Default) { buildBlurredBackdrop(resources) }
+    val wall = HzThemeState.active.assets?.wall
+    LaunchedEffect(wall?.path) {
+        state.bitmap = withContext(Dispatchers.Default) { buildBlurredBackdrop(resources, wall) }
     }
     return state
 }
 
-private fun buildBlurredBackdrop(resources: Resources): ImageBitmap? = runCatching {
+private fun buildBlurredBackdrop(resources: Resources, file: File?): ImageBitmap? = runCatching {
     val options = BitmapFactory.Options().apply { inSampleSize = 4 }
-    val source = BitmapFactory.decodeResource(resources, R.drawable.hz_purple_wall, options) ?: return@runCatching null
+    val source = (if (file != null) BitmapFactory.decodeFile(file.path, options) else BitmapFactory.decodeResource(resources, R.drawable.hz_purple_wall, options))
+        ?: return@runCatching null
     val w = 240
     val h = (w * source.height / source.width.toFloat()).roundToInt().coerceAtLeast(1)
     val small = Bitmap.createScaledBitmap(source, w, h, true)
@@ -129,9 +135,10 @@ private fun blurPass(src: IntArray, dst: IntArray, w: Int, h: Int, r: Int, horiz
 internal val HzGlassRim: Brush = Brush.linearGradient(
     listOf(Color.White.copy(alpha = 0.55f), Color.White.copy(alpha = 0.09f), Color.White.copy(alpha = 0.04f), Color.White.copy(alpha = 0.28f))
 )
-private val GlassRimAccent: Brush = Brush.linearGradient(
-    listOf(HzColor.Accent.copy(alpha = 0.95f), HzColor.Violet.copy(alpha = 0.40f), HzColor.AccentSecondary.copy(alpha = 0.40f), HzColor.AccentSecondary.copy(alpha = 0.85f))
-)
+private val GlassRimAccent: Brush
+    get() = Brush.linearGradient(
+        listOf(HzColor.Accent.copy(alpha = 0.95f), HzColor.Violet.copy(alpha = 0.40f), HzColor.AccentSecondary.copy(alpha = 0.40f), HzColor.AccentSecondary.copy(alpha = 0.85f))
+    )
 
 private fun DrawScope.drawBackdropSlice(glass: GlassBackdropState, origin: Offset) {
     val bmp = glass.bitmap ?: return

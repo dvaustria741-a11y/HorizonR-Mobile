@@ -86,11 +86,11 @@ import dev.horizon.android.ui.theme.HzText
 import kotlinx.coroutines.delay
 
 /** Neutral dark surfaces shared by every launcher page: dark gray cards, a hairline stroke. */
-internal val VoltGrayRoot = HzColor.Background
-internal val VoltGrayCard = HzColor.Panel
-internal val VoltGrayRow = HzColor.PanelHi
-internal val VoltGrayStroke = HzColor.Hairline
-internal val VoltGlass = HzColor.Glass
+internal val VoltGrayRoot: Color get() = HzColor.Background
+internal val VoltGrayCard: Color get() = HzColor.Panel
+internal val VoltGrayRow: Color get() = HzColor.PanelHi
+internal val VoltGrayStroke: Color get() = HzColor.Hairline
+internal val VoltGlass: Color get() = HzColor.Glass
 internal val VoltMutedText = HzColor.TextMuted
 internal val VoltIconMuted = HzColor.TextIcon
 internal val VoltTextMain = HzColor.TextPrimary
@@ -203,7 +203,7 @@ internal fun HzPlayButton(
         label = "PlayProgress"
     )
     val busy = installStatus.running || launching
-    val fg = if (busy) accent else Color.White
+    val fg = if (busy) accent else HzColor.OnSignature
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
