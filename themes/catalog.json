@@ -11,8 +11,8 @@
       "background": "#00163A",
       "pack": "blue.zip",
       "thumb": "blue-thumb.jpg",
-      "size": 1920278,
-      "sha256": "51c27a3fc2a1b245823dfab6a024c944a43b56dff107ec0200416499252e1e80"
+      "size": 10003564,
+      "sha256": "9cee4a1976aac28e903ae13852038aa63ee2b8012c99873360fec106e0c7f33b"
     },
     {
       "id": "green",
@@ -24,8 +24,8 @@
       "background": "#102300",
       "pack": "green.zip",
       "thumb": "green-thumb.jpg",
-      "size": 4889504,
-      "sha256": "0560903fab5f732d98d598c3c26b1c3bd3eae92741736553bbf2e8e42d0112d0"
+      "size": 13707273,
+      "sha256": "b3c8414f4806066843b6a008a5abb8dd2995aeed2c60ab9ba8075fe3bea6b051"
     },
     {
       "id": "yellow",
@@ -37,8 +37,8 @@
       "background": "#44250A",
       "pack": "yellow.zip",
       "thumb": "yellow-thumb.jpg",
-      "size": 2754703,
-      "sha256": "76ef1f119b3bcedfd52f3e9befc6fd7ad0ec8064e8108f9b588cbb9555554ad1"
+      "size": 13817329,
+      "sha256": "06daa3ef75fbdaeec97620a70f439c6ce3ae73e63a7208d2eeca8173f633d9d9"
     },
     {
       "id": "red",
@@ -50,8 +50,8 @@
       "background": "#2F0702",
       "pack": "red.zip",
       "thumb": "red-thumb.jpg",
-      "size": 2558548,
-      "sha256": "f83da7fa111dfabcccd2814f9c67ce0110b86910cd56b5160c2b30cf5ac516b0"
+      "size": 11951043,
+      "sha256": "49054060f1bc2584135c67f64950f022ed7aa8d1c3e70ded4da4d47eaff54462"
     }
   ]
 }
